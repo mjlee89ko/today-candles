@@ -780,11 +780,15 @@ function runPrompt(){
   var p=deferredPrompt;
   if(!p){ openSheet(); return; }
   deferredPrompt=null;
+  var settled=false;
   p.prompt();
   p.userChoice.then(function(choice){
+    settled=true;
     if(choice&&choice.outcome==='accepted'){ installBtn.hidden=true; toast('홈 화면에 추가했어요'); }
     else openSheet();
-  },function(){ openSheet(); });
+  },function(){ settled=true; openSheet(); });
+  /* if the browser never answers the prompt, show the written steps anyway */
+  setTimeout(function(){ if(!settled) openSheet(); },3000);
 }
 
 installBtn.addEventListener('click',function(){ if(deferredPrompt) runPrompt(); else openSheet(); });
