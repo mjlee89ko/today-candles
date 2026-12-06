@@ -79,8 +79,8 @@ main{grid-area:stage;position:relative;display:flex;flex-direction:column;align-
   background:radial-gradient(circle,rgba(var(--light-rgb),.16) 0%,rgba(var(--light-rgb),.055) 36%,rgba(var(--light-rgb),0) 66%);
   opacity:var(--ambient-op);pointer-events:none;z-index:-1;transition:opacity .3s
 }
-.candle{position:relative;flex:1 1 auto;min-height:132px;width:100%;max-width:352px;display:grid;place-items:center}
-.candle svg{display:block;height:100%;width:100%;max-height:360px;overflow:visible}
+.candle{position:relative;flex:0 1 auto;height:clamp(196px,38dvh,340px);width:100%;max-width:330px;display:grid;place-items:center}
+.candle svg{display:block;height:100%;width:100%;overflow:visible}
 .halo{
   position:absolute;left:50%;top:37%;width:64%;aspect-ratio:1;transform:translate(-50%,-50%);
   border-radius:50%;pointer-events:none;opacity:var(--halo-op);transition:opacity .3s
@@ -101,7 +101,7 @@ body[data-motion="on"] .halo i{animation:breathe 5.6s ease-in-out infinite alter
 }
 @keyframes breathe{from{opacity:.72}to{opacity:1}}
 
-.caption{text-align:center;margin:2px 0 0;padding:0 8px}
+.caption{text-align:center;margin:clamp(8px,2.2dvh,20px) 0 0;padding:0 8px;flex:none}
 .caption .kicker{margin:0 0 9px;font-size:9px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#6d6157}
 .caption h1{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(22px,6.4vw,27px);letter-spacing:-.01em;line-height:1.2}
 .caption p{margin:9px 0 0;font-size:12px;line-height:1.6;color:var(--ink-2);letter-spacing:0}
@@ -256,8 +256,8 @@ body[data-sheet="on"]{overflow:hidden}
   .preset{min-height:96px;padding-top:9px}
   .preset .art{height:60px}
   .preset .nm{font-size:10px}
-  .candle{max-width:440px}
-  .candle svg{max-height:440px}
+  .candle{height:min(58vh,450px);max-width:420px}
+  main{padding:0}
   .caption h1{font-size:29px}
   .caption p{font-size:12.5px}
   .caption .kicker{font-size:9.5px}
@@ -674,7 +674,7 @@ function wake(){
 }
 
 function updateStatus(){
-  var parts=['오프라인에서도 열려요','화면을 벗어나면 멈춰요'];
+  var parts=['오프라인 재생','화면 벗어나면 멈춤'];
   if(state.deadline) parts.push(fmtTime(state.deadline)+'에 잠들어요');
   else if(battery&&typeof battery.level==='number') parts.push('배터리 '+Math.round(battery.level*100)+'%'+(battery.charging?' 충전 중':''));
   statusEl.innerHTML=parts.map(function(t){return '<span>'+t+'</span>';}).join('<i aria-hidden="true"></i>');
