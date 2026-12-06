@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Today's Candles">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="46%" r="50%">
+      <stop offset="0" stop-color="#ffcf87" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#ffae54" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1cc"/>
+      <stop offset=".38" stop-color="#ffd684"/>
+      <stop offset=".74" stop-color="#ffab4a"/>
+      <stop offset="1" stop-color="#e37b27"/>
+    </linearGradient>
+    <linearGradient id="wax" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a2957f"/>
+      <stop offset=".22" stop-color="#fff4dd"/>
+      <stop offset=".68" stop-color="#f3e5c9"/>
+      <stop offset="1" stop-color="#a99b85"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#52341c"/>
+      <stop offset=".26" stop-color="#e6b26b"/>
+      <stop offset=".62" stop-color="#b1773e"/>
+      <stop offset="1" stop-color="#48331f"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#000000"/>
+  <circle cx="256" cy="232" r="176" fill="url(#glow)"/>
+  <g transform="translate(256 445) scale(1.05) translate(-200 -452)">
+    <g transform="translate(200 196) scale(0.85)">
+      <path d="M0 -2C-18-11-23-27-13-43C-6-54-2-70 1-88C6-66 22-55 17-31C14-14 9-6 0-2Z" fill="url(#flame)"/>
+      <path d="M0 -6C-8-14-9-26-4-37C-2-43 0-50 1-56C8-39 13-22 3-9Z" fill="#fff8dc" opacity=".9"/>
+      <ellipse cx="0" cy="-4" rx="4.4" ry="3.8" fill="#7fa8ff" opacity=".22"/>
+    </g>
+    <path d="M0 0Q1 8 0 14" transform="translate(200 196) scale(0.85)" stroke="#2b1a12" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="155" y="196" width="90" height="232" rx="6" fill="url(#wax)"/>
+    <ellipse cx="200" cy="196" rx="45" ry="9" fill="#fdf1da"/>
+    <path d="M155 200c0 13 5 20 8 7l1-11z" fill="#e7d5b6"/>
+    <path d="M245 198c1 17-4 25-8 10l-1-12z" fill="#e2cfae"/>
+    <path d="M178 210v192" stroke="#fffdf0" stroke-width="2.4" opacity=".16"/>
+    <path d="M124 432h152l-6 10q-4 9-70 9t-70-9z" fill="url(#brass)"/>
+  </g>
+</svg>
