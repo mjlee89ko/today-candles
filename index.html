@@ -224,6 +224,15 @@ body[data-sheet="on"]{overflow:hidden}
   .sheet,.sheet-card{transition:none!important}
 }
 
+@media(max-height:780px){
+  .candle{height:clamp(168px,31dvh,270px)}
+  .caption .rule{display:none}
+  .caption p{margin-top:6px;font-size:11.5px}
+  .deck{padding:12px 14px 11px;margin-top:9px}
+  .bright{margin-top:9px}
+  .actions{margin-top:9px}
+  .status{margin-top:8px}
+}
 @media(max-height:700px){
   .app{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
   .candle{height:clamp(160px,28dvh,260px)}
@@ -547,6 +556,7 @@ var sheetSteps=document.getElementById('steps');
 var sheetInstall=document.getElementById('sheetInstall');
 var sheetClose=document.getElementById('sheetClose');
 var sheetNote=document.getElementById('sheetNote');
+var sheetSub=document.getElementById('sheetSub');
 var sleepVeil=document.getElementById('sleepVeil');
 var wakeBtn=document.getElementById('wakeBtn');
 var toastEl=document.getElementById('toast');
@@ -710,17 +720,17 @@ function syncInstall(){ installBtn.hidden=isStandalone(); }
 var platform=(function(){
   var ua=navigator.userAgent||'';
   var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  if(ios) return {name:'아이폰 · Safari',steps:[
+  if(ios) return {name:'아이폰·아이패드 Safari',steps:[
     ['공유','화면 아래 가운데의 공유 버튼(□↑)을 누르세요.'],
     ['홈 화면에 추가','목록을 조금 내려 ‘홈 화면에 추가’를 고르세요.'],
     ['추가','오른쪽 위 ‘추가’를 누르면 홈 화면에 생겨요.']
   ]};
-  if(/Android/i.test(ua)) return {name:'안드로이드 · Chrome',steps:[
+  if(/Android/i.test(ua)) return {name:'안드로이드 Chrome',steps:[
     ['메뉴','오른쪽 위 ⋮ 메뉴를 누르세요.'],
     ['홈 화면에 추가','‘홈 화면에 추가’ 또는 ‘앱 설치’를 고르세요.'],
     ['설치','나타난 창에서 ‘설치’를 누르면 끝이에요.']
   ]};
-  return {name:'브라우저 메뉴',steps:[
+  return {name:'지금 쓰는 브라우저',steps:[
     ['설치 아이콘','주소창 오른쪽의 설치 아이콘을 누르세요.'],
     ['브라우저 메뉴','아이콘이 없다면 오른쪽 위 메뉴에서 ‘홈 화면에 추가’(또는 ‘앱 설치’)를 고르세요.'],
     ['설치','나타난 창에서 ‘설치’를 누르면 끝이에요.']
@@ -743,6 +753,7 @@ function renderSteps(){
 
 function openSheet(){
   if(!sheetSteps.childElementCount) renderSteps();
+  sheetSub.textContent=platform.name+'에서 추가하는 방법이에요. 한 번 설치하면 오프라인에서도 열립니다.';
   sheetInstall.hidden=!deferredPrompt;
   sheetNote.textContent=deferredPrompt?'버튼을 누르면 바로 설치 창이 열려요.':'이미 홈 화면에 있다면 이 안내는 필요 없어요.';
   sheet.hidden=false;
@@ -858,6 +869,7 @@ if(savedDeadline>Date.now()){
 applyMotion();
 updateStatus();
 syncInstall();
+if(location.hash==='#sleep'){ setTimeout(goSleep,80); }
 
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
   window.addEventListener('load',function(){
