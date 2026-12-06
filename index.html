@@ -37,7 +37,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
-  margin:0;min-height:100vh;min-height:100dvh;
+  margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;
   background:#000;color:var(--ink);
   font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
@@ -79,7 +79,7 @@ main{grid-area:stage;position:relative;display:flex;flex-direction:column;align-
   background:radial-gradient(circle,rgba(var(--light-rgb),.16) 0%,rgba(var(--light-rgb),.055) 36%,rgba(var(--light-rgb),0) 66%);
   opacity:var(--ambient-op);pointer-events:none;z-index:-1;transition:opacity .3s
 }
-.candle{position:relative;flex:0 1 auto;height:clamp(196px,38dvh,340px);width:100%;max-width:330px;display:grid;place-items:center}
+.candle{position:relative;flex:0 1 auto;height:clamp(168px,30dvh,300px);width:100%;max-width:310px;display:grid;place-items:center}
 .candle svg{display:block;height:100%;width:100%;overflow:visible}
 .halo{
   position:absolute;left:50%;top:37%;width:64%;aspect-ratio:1;transform:translate(-50%,-50%);
@@ -101,7 +101,7 @@ body[data-motion="on"] .halo i{animation:breathe 5.6s ease-in-out infinite alter
 }
 @keyframes breathe{from{opacity:.72}to{opacity:1}}
 
-.caption{text-align:center;margin:clamp(8px,2.2dvh,20px) 0 0;padding:0 8px;flex:none}
+.caption{text-align:center;margin:clamp(5px,1.5dvh,14px) 0 0;padding:0 8px;flex:none}
 .caption .kicker{margin:0 0 9px;font-size:9px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#6d6157}
 .caption h1{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(22px,6.4vw,27px);letter-spacing:-.01em;line-height:1.2}
 .caption p{margin:9px 0 0;font-size:12px;line-height:1.6;color:var(--ink-2);letter-spacing:0}
@@ -226,6 +226,8 @@ body[data-sheet="on"]{overflow:hidden}
 
 @media(max-height:700px){
   .app{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
+  .candle{height:clamp(150px,25dvh,220px)}
+  .caption h1{font-size:21px}
   .preset{min-height:70px;padding-top:4px;padding-bottom:4px}
   .preset .art{height:38px}
   .deck{padding:12px 13px 11px;margin-top:8px}
