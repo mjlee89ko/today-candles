@@ -72,9 +72,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .intro .kicker{margin:0;font-size:9px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#6d6157}
 .intro h1{
   margin:11px 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(23px,6.6vw,29px);
-  letter-spacing:-.015em;line-height:1.28;text-wrap:balance
+  letter-spacing:-.015em;line-height:1.28;word-break:keep-all
 }
-.intro .lead{margin:11px 0 0;font-size:12px;line-height:1.65;color:var(--ink-2);max-width:30ch}
+.intro .lead{margin:11px 0 0;font-size:12px;line-height:1.65;color:var(--ink-2);max-width:34ch;word-break:keep-all}
 
 /* ── candle gallery ─────────────────────────────────── */
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -97,8 +97,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px}
   position:absolute;left:0;right:0;bottom:0;display:flex;align-items:baseline;justify-content:space-between;
   gap:8px;padding:10px 12px 11px;pointer-events:none
 }
-.card .meta b{font-family:var(--serif);font-size:13.5px;font-weight:500;letter-spacing:-.01em;color:#f6eee2}
-.card .meta i{font-style:normal;font-size:10px;letter-spacing:-.02em;color:#b3a493;white-space:nowrap}
+.card .meta b{font-family:var(--serif);font-size:13.5px;font-weight:500;letter-spacing:-.01em;color:#f6eee2;word-break:keep-all}
+.card .meta i{font-style:normal;font-size:10px;letter-spacing:-.02em;color:#b3a493;white-space:nowrap;word-break:keep-all}
 .card .dot{
   position:absolute;top:10px;right:10px;width:5px;height:5px;border-radius:50%;
   background:var(--accent);opacity:0;transition:opacity .3s;
