@@ -531,7 +531,7 @@ var presets=[
 var byId={}; presets.forEach(function(p){byId[p.id]=p;});
 
 function mainSvg(id){
-  return '<svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'+ART[id]()+'</svg>';
+  return '<svg viewBox="20 62 360 416" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'+ART[id]()+'</svg>';
 }
 function miniSvg(id){
   return '<svg viewBox="86 96 228 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'+ART[id]()+'</svg>';
@@ -869,7 +869,6 @@ if(savedDeadline>Date.now()){
 applyMotion();
 updateStatus();
 syncInstall();
-if(location.hash==='#sleep'){ setTimeout(goSleep,80); }
 
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
   window.addEventListener('load',function(){
