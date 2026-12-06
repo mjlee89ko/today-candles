@@ -1,7 +1,7 @@
 {
   "name": "Today's Candles",
   "short_name": "Today's Candles",
-  "description": "여섯 가지 촛불 중 하나를 골라 조용한 불빛을 켜 두는 저전력 촛불 앱. 오프라인에서도 열립니다.",
+  "description": "다섯 가지 실사 촛불 중 하나를 골라 화면 가득 불빛을 켜 두는 저전력 촛불 앱. 오프라인에서도 열립니다.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",

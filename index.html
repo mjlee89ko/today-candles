@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Today's Candles — 오늘의 촛불</title>
-<meta name="description" content="여섯 가지 촛불 중 하나를 골라 조용한 불빛을 켜 두세요. 배터리를 최소로 쓰는 저전력 촛불 웹앱입니다.">
+<meta name="description" content="다섯 가지 실사 촛불 중 하나를 골라 화면 가득 불빛을 켜 두세요. 배터리를 최소로 쓰는 저전력 촛불 웹앱입니다.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
@@ -21,17 +21,14 @@
   --ink:#f4eee5;
   --ink-2:#b4a798;
   --ink-3:#7b6f63;
-  --line:#211b16;
+  --line:#1d1814;
   --line-2:#3a3027;
   --surface:#0a0807;
   --surface-2:#12100e;
   --accent:#f2c17c;
   --light:#f3c07c;
   --light-rgb:243,192,124;
-  --flame-op:.92;
-  --halo-op:.62;
-  --ambient-op:.42;
-  --r-lg:24px;
+  --r-lg:22px;
   --r-md:13px;
 }
 *{box-sizing:border-box}
@@ -48,16 +45,14 @@ body{
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:1.5px solid var(--accent);outline-offset:3px;border-radius:6px}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.sprite{position:absolute;width:0;height:0;overflow:hidden}
 
 .app{
   max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;overflow-x:clip;
-  display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"head" "stage" "deck";
-  padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 14px);
+  padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 18px);
 }
 
 /* ── header ─────────────────────────────────────────── */
-header{grid-area:head;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:9px;min-width:0}
 .brand svg{color:var(--light);flex:none;transition:color .3s}
 .brand b{font-size:12px;font-weight:600;letter-spacing:.06em;color:#c3b3a2;white-space:nowrap}
@@ -72,68 +67,58 @@ header{grid-area:head;display:flex;align-items:center;justify-content:space-betw
 .power[aria-pressed="false"]{color:#94897d}
 .power[aria-pressed="false"] .dot{background:transparent;box-shadow:inset 0 0 0 1px #6d6055;opacity:1}
 
-/* ── stage ──────────────────────────────────────────── */
-main{grid-area:stage;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:10px 0 2px;isolation:isolate}
-.ambient{
-  position:absolute;left:50%;top:44%;width:min(132%,470px);aspect-ratio:1;transform:translate(-50%,-50%);
-  background:radial-gradient(circle,rgba(var(--light-rgb),.16) 0%,rgba(var(--light-rgb),.055) 36%,rgba(var(--light-rgb),0) 66%);
-  opacity:var(--ambient-op);pointer-events:none;z-index:-1;transition:opacity .3s
+/* ── intro ──────────────────────────────────────────── */
+.intro{padding:20px 2px 18px}
+.intro .kicker{margin:0;font-size:9px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#6d6157}
+.intro h1{
+  margin:11px 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(23px,6.6vw,29px);
+  letter-spacing:-.015em;line-height:1.28;text-wrap:balance
 }
-.candle{position:relative;flex:0 1 auto;height:clamp(200px,36dvh,330px);width:100%;max-width:340px;display:grid;place-items:center}
-.candle svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.halo{
-  position:absolute;left:50%;top:37%;width:64%;aspect-ratio:1;transform:translate(-50%,-50%);
-  border-radius:50%;pointer-events:none;opacity:var(--halo-op);transition:opacity .3s
-}
-.halo i{
-  position:absolute;inset:0;border-radius:50%;
-  background:radial-gradient(circle,rgba(var(--light-rgb),.30) 0%,rgba(var(--light-rgb),.11) 38%,rgba(var(--light-rgb),0) 70%);
-}
-.flicker{transform-box:fill-box;transform-origin:50% 100%}
-body[data-motion="on"] .flicker{animation:flicker 3.6s ease-in-out infinite alternate}
-body[data-motion="on"] .halo i{animation:breathe 5.6s ease-in-out infinite alternate}
-@keyframes flicker{
-  0%{transform:rotate(-1.5deg) scale(.985,1.022)}
-  28%{transform:rotate(1.1deg) scale(1.028,.982)}
-  52%{transform:rotate(-.7deg) scale(.978,1.03)}
-  76%{transform:rotate(1.7deg) scale(1.018,.99)}
-  100%{transform:rotate(-.9deg) scale(.99,1.032)}
-}
-@keyframes breathe{from{opacity:.72}to{opacity:1}}
+.intro .lead{margin:11px 0 0;font-size:12px;line-height:1.65;color:var(--ink-2);max-width:30ch}
 
-.caption{text-align:center;margin:clamp(5px,1.5dvh,14px) 0 0;padding:0 8px;flex:none}
-.caption .kicker{margin:0 0 9px;font-size:9px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#6d6157}
-.caption h1{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(22px,6.4vw,27px);letter-spacing:-.01em;line-height:1.2}
-.caption p{margin:9px 0 0;font-size:12px;line-height:1.6;color:var(--ink-2);letter-spacing:0}
-.caption .rule{width:22px;height:1px;margin:12px auto 0;background:linear-gradient(90deg,transparent,rgba(var(--light-rgb),.55),transparent)}
+/* ── candle gallery ─────────────────────────────────── */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.card{
+  position:relative;display:block;overflow:hidden;isolation:isolate;
+  aspect-ratio:4/5;border-radius:18px;border:1px solid #171310;background:#060504;
+  transition:border-color .28s,box-shadow .28s
+}
+.card.wide{grid-column:1/-1;aspect-ratio:16/9}
+.card img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:var(--pos,50% 50%);
+  transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s ease
+}
+.card .shade{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 82%,rgba(0,0,0,.82) 100%)
+}
+.card .meta{
+  position:absolute;left:0;right:0;bottom:0;display:flex;align-items:baseline;justify-content:space-between;
+  gap:8px;padding:10px 12px 11px;pointer-events:none
+}
+.card .meta b{font-family:var(--serif);font-size:13.5px;font-weight:500;letter-spacing:-.01em;color:#f6eee2}
+.card .meta i{font-style:normal;font-size:10px;letter-spacing:-.02em;color:#b3a493;white-space:nowrap}
+.card .dot{
+  position:absolute;top:10px;right:10px;width:5px;height:5px;border-radius:50%;
+  background:var(--accent);opacity:0;transition:opacity .3s;
+  box-shadow:0 0 0 3px rgba(var(--light-rgb),.14)
+}
+.card[data-last="true"]{border-color:rgba(var(--light-rgb),.34)}
+.card[data-last="true"] .dot{opacity:1}
+.card:hover,.card:focus-visible{border-color:rgba(var(--light-rgb),.45)}
+.card:hover img,.card:active img{transform:scale(1.03)}
 
-/* ── deck ───────────────────────────────────────────── */
-.deck{
-  grid-area:deck;margin-top:12px;padding:15px 15px 13px;
+/* ── control panel ──────────────────────────────────── */
+.panel{
+  margin-top:14px;padding:15px 15px 13px;
   background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg)
 }
-.deck-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px}
-.deck-head h2{margin:0;font-size:10px;font-weight:600;letter-spacing:.2em;color:var(--ink-3);text-transform:uppercase}
-.deck-head span{font-size:10px;color:#584e45;letter-spacing:.02em}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 4px}
+.panel-head h2{margin:0;font-size:10px;font-weight:600;letter-spacing:.2em;color:var(--ink-3);text-transform:uppercase}
+.panel-head span{font-size:10px;color:#584e45;letter-spacing:.02em}
 
-.presets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-.preset{
-  display:flex;flex-direction:column;align-items:center;gap:4px;
-  min-height:84px;padding:7px 2px 6px;border:1px solid transparent;border-radius:var(--r-md);
-  background:#0e0c0b;color:#8b7f73;
-  transition:background-color .18s,border-color .18s,color .18s;
-}
-.preset:hover{background:#141110;color:#c0b2a3}
-.preset .art{display:block;width:100%;height:50px}
-.preset .art svg{display:block;width:100%;height:100%}
-.preset .art svg{opacity:.62;transition:opacity .18s}
-.preset .nm{font-size:9.5px;letter-spacing:-.045em;white-space:nowrap;line-height:1}
-.preset[aria-pressed="true"]{
-  background:#17110e;border-color:rgba(var(--light-rgb),.5);color:var(--ink)
-}
-.preset[aria-pressed="true"] .art svg{opacity:1}
-
-.bright{display:flex;align-items:center;gap:11px;margin:13px 2px 0}
+.bright{display:flex;align-items:center;gap:11px;margin:8px 2px 0}
 .bright svg{color:#7a6d61;flex:none}
 .bright input{
   -webkit-appearance:none;appearance:none;flex:1;min-width:40px;height:30px;margin:0;
@@ -149,7 +134,7 @@ body[data-motion="on"] .halo i{animation:breathe 5.6s ease-in-out infinite alter
 .bright input::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:#f8ecda}
 .bright output{min-width:34px;text-align:right;font-size:11px;color:#b7a99b;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 
-.actions{display:flex;align-items:stretch;gap:7px;margin-top:12px}
+.actions{display:flex;align-items:stretch;gap:7px;margin-top:11px}
 .pause{
   flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;
   border:1px solid var(--line-2);border-radius:11px;background:#100e0c;color:#e5d8c9;font-size:11.5px;
@@ -165,10 +150,9 @@ body[data-paused="true"] .pause .ic-play{display:block}
 .timer button:hover{color:#c4b5a5}
 .timer button[aria-pressed="true"]{background:#1e1813;color:#f0e3d3}
 
-.status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:11px 3px 0;color:#5f554c;font-size:10px;line-height:1.55;letter-spacing:0}
+.status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:11px 3px 0;color:#5f554c;font-size:10px;line-height:1.55}
 .status-text{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;min-width:0}
 .status i{width:2px;height:2px;border-radius:50%;background:#3b332c}
-.status-text .install{color:#a8967f;text-decoration:underline;text-underline-offset:2px;font-size:10px}
 .install{
   display:inline-flex;align-items:center;gap:5px;height:27px;padding:0 10px 0 8px;
   border:1px solid #2b231a;border-radius:999px;background:#0d0b09;color:#ac9c8a;
@@ -178,6 +162,40 @@ body[data-paused="true"] .pause .ic-play{display:block}
 .install:hover{border-color:#453622;background:#120f0c;color:#e2d1ba}
 .install svg{flex:none;opacity:.8}
 
+/* ── fullscreen candle ──────────────────────────────── */
+.viewer{
+  position:fixed;inset:0;z-index:20;background:#000;overflow:hidden;
+  opacity:0;visibility:hidden;transition:opacity .3s ease
+}
+body[data-view="candle"] .viewer{opacity:1;visibility:visible}
+body[data-view="candle"] .app{visibility:hidden}
+body[data-view="candle"]{overflow:hidden}
+html:has(body[data-view="candle"]){overflow:hidden}
+.viewer img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:var(--pos,50% 50%)
+}
+.viewer .glow{
+  position:absolute;inset:0;pointer-events:none;opacity:.85;
+  background:radial-gradient(circle at var(--fx,50%) var(--fy,40%),
+    rgba(255,201,130,.17) 0%,rgba(255,158,74,.055) 24%,rgba(255,140,60,0) 55%)
+}
+.viewer .dim{position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none}
+body[data-motion="on"] .viewer .glow{animation:glowBreath 6.8s ease-in-out infinite alternate}
+@keyframes glowBreath{from{opacity:.45}to{opacity:1}}
+
+#backBtn{
+  position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);
+  transform:translate(-50%,8px);display:inline-flex;align-items:center;gap:7px;
+  height:38px;padding:0 16px;border-radius:999px;
+  background:rgba(8,7,6,.62);border:1px solid rgba(255,255,255,.13);
+  color:#ecdfd0;font-size:11.5px;letter-spacing:-.01em;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .32s ease,transform .32s ease,visibility .32s
+}
+#backBtn.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+#backBtn svg{flex:none;opacity:.8}
+
 /* ── sleep veil ─────────────────────────────────────── */
 .sleep{position:fixed;inset:0;z-index:30;display:none;place-content:center;justify-items:center;padding:32px;background:#000;text-align:center}
 body[data-sleep="on"] .sleep{display:grid}
@@ -185,7 +203,7 @@ body[data-sleep="on"] .sleep{display:grid}
 .sleep h2{margin:0;font-family:var(--serif);font-weight:400;font-size:20px;color:#c9b9a7;letter-spacing:.01em}
 .sleep p{margin:11px 0 0;font-size:11.5px;line-height:1.7;color:#6b6055}
 .sleep button{margin-top:26px;height:38px;padding:0 18px;border:1px solid #2b241d;border-radius:999px;font-size:11.5px;color:#a8998a;background:#070605}
-body[data-sleep="on"] .deck,body[data-sleep="on"] main,body[data-sleep="on"] header{visibility:hidden}
+body[data-sleep="on"] .app{visibility:hidden}
 
 .toast{
   position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translate(-50%,10px);
@@ -220,144 +238,44 @@ body[data-sleep="on"] .deck,body[data-sleep="on"] main,body[data-sleep="on"] hea
 .btn-solid{height:38px;padding:0 16px;border:1px solid rgba(var(--light-rgb),.4);border-radius:11px;background:rgba(var(--light-rgb),.12);color:#f6e8d4;font-size:11.5px;letter-spacing:-.01em}
 body[data-sheet="on"]{overflow:hidden}
 
-@media(prefers-reduced-motion:reduce){
-  .sheet,.sheet-card{transition:none!important}
-}
-
-@media(max-height:780px){
-  .candle{height:clamp(168px,31dvh,270px)}
-  .caption .rule{display:none}
-  .caption p{margin-top:6px;font-size:11.5px}
-  .deck{padding:12px 14px 11px;margin-top:9px}
-  .bright{margin-top:9px}
-  .actions{margin-top:9px}
-  .status{margin-top:8px}
-}
+/* ── responsive ─────────────────────────────────────── */
 @media(max-height:700px){
-  .app{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
-  .candle{height:clamp(160px,28dvh,260px)}
-  .caption h1{font-size:21px}
-  .preset{min-height:70px;padding-top:4px;padding-bottom:4px}
-  .preset .art{height:38px}
-  .deck{padding:12px 13px 11px;margin-top:8px}
-  .bright{margin-top:8px}
-  .actions{margin-top:8px}
-  .status{margin-top:8px}
-  .caption p{margin-top:6px}
-  .caption .rule{margin-top:8px}
+  .intro{padding:14px 2px 14px}
+  .intro h1{font-size:22px}
+  .panel{padding:12px 13px 11px;margin-top:11px}
 }
-@media(max-width:380px){
-  .preset .nm{font-size:8.5px}
+@media(max-width:360px){
+  .card .meta{padding:9px 10px 10px}
+  .card .meta b{font-size:12.5px}
+  .card .meta i{display:none}
   .timer button{font-size:9.5px}
   .pause{padding:0 10px;font-size:10.5px}
 }
 @media(prefers-reduced-motion:reduce){
-  .flicker,.halo i{animation:none!important}
-  *{transition-duration:.01ms!important}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }
-/* desktop: candle left, control tray right */
-@media(min-width:900px) and (min-height:640px){
+/* desktop: gallery left, controls right */
+@media(min-width:900px) and (min-height:600px){
   .app{
-    max-width:1040px;grid-template-columns:minmax(0,1fr) 372px;
+    max-width:1040px;display:grid;grid-template-columns:minmax(0,1fr) 340px;
     grid-template-rows:auto minmax(0,1fr);
-    grid-template-areas:"head head" "stage deck";
-    column-gap:64px;padding:calc(env(safe-area-inset-top) + 26px) 32px calc(env(safe-area-inset-bottom) + 26px)
+    grid-template-areas:"head head" "list side";
+    column-gap:56px;padding:calc(env(safe-area-inset-top) + 26px) 32px calc(env(safe-area-inset-bottom) + 26px);
+    align-content:start
   }
-  .deck{align-self:center;margin-top:0;padding:20px 20px 17px;border-radius:26px}
-  .preset{min-height:96px;padding-top:9px}
-  .preset .art{height:60px}
-  .preset .nm{font-size:10px}
-  .candle{height:min(58vh,450px);max-width:420px}
-  main{padding:0}
-  .caption h1{font-size:29px}
-  .caption p{font-size:12.5px}
-  .caption .kicker{font-size:9.5px}
+  header{grid-area:head}
+  .list{grid-area:list;min-width:0}
+  .panel{grid-area:side;align-self:start;margin-top:0;padding:20px 20px 17px;border-radius:24px}
+  .intro{padding:30px 2px 22px}
+  .intro h1{font-size:31px}
+  .card{aspect-ratio:4/5}
+  .viewer img{object-fit:contain}
 }
 </style>
 </head>
-<body data-low-power="on" data-motion="off" data-paused="false" data-sleep="off">
+<body data-low-power="on" data-motion="off" data-paused="false" data-sleep="off" data-view="list">
 
-<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
-  <defs>
-    <radialGradient id="gFloor" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#ffbe72" stop-opacity=".20"/>
-      <stop offset=".55" stop-color="#ffae54" stop-opacity=".07"/>
-      <stop offset="1" stop-color="#ff9c3a" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="gGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#ffd693" stop-opacity=".46"/>
-      <stop offset=".42" stop-color="#ffb257" stop-opacity=".16"/>
-      <stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="gCore" cx="50%" cy="60%" r="52%">
-      <stop offset="0" stop-color="#fffdf4" stop-opacity=".92"/>
-      <stop offset=".5" stop-color="#fff2c4" stop-opacity=".5"/>
-      <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="gFlame" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff0c8"/>
-      <stop offset=".36" stop-color="#ffd684"/>
-      <stop offset=".72" stop-color="#ffab4a"/>
-      <stop offset="1" stop-color="#e37b27"/>
-    </linearGradient>
-    <linearGradient id="gIvory" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#a2957f"/>
-      <stop offset=".2" stop-color="#fff4dd"/>
-      <stop offset=".66" stop-color="#f3e5c9"/>
-      <stop offset="1" stop-color="#a99b85"/>
-    </linearGradient>
-    <linearGradient id="gHoney" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#7d4a11"/>
-      <stop offset=".24" stop-color="#e5a948"/>
-      <stop offset=".62" stop-color="#f7d68d"/>
-      <stop offset="1" stop-color="#824d13"/>
-    </linearGradient>
-    <linearGradient id="gRuby" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#4a1420"/>
-      <stop offset=".28" stop-color="#bf4759"/>
-      <stop offset=".66" stop-color="#8b2338"/>
-      <stop offset="1" stop-color="#43121e"/>
-    </linearGradient>
-    <linearGradient id="gWax" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#7f7366"/>
-      <stop offset=".22" stop-color="#efe3ce"/>
-      <stop offset=".66" stop-color="#e4cfb3"/>
-      <stop offset="1" stop-color="#8b7d6f"/>
-    </linearGradient>
-    <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#cfe6f2" stop-opacity=".26"/>
-      <stop offset=".2" stop-color="#d9eefb" stop-opacity=".07"/>
-      <stop offset=".74" stop-color="#bfd8e5" stop-opacity=".05"/>
-      <stop offset="1" stop-color="#e6f3fc" stop-opacity=".3"/>
-    </linearGradient>
-    <linearGradient id="gTin" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#535a63"/>
-      <stop offset=".26" stop-color="#e9e6e0"/>
-      <stop offset=".66" stop-color="#98a0aa"/>
-      <stop offset="1" stop-color="#4a5058"/>
-    </linearGradient>
-    <linearGradient id="gBrass" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#52341c"/>
-      <stop offset=".24" stop-color="#e6b26b"/>
-      <stop offset=".58" stop-color="#b1773e"/>
-      <stop offset="1" stop-color="#48331f"/>
-    </linearGradient>
-    <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#2c1f12"/>
-      <stop offset=".3" stop-color="#6f4f2d"/>
-      <stop offset=".7" stop-color="#553c23"/>
-      <stop offset="1" stop-color="#271b10"/>
-    </linearGradient>
-    <linearGradient id="gStone" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#231f21"/>
-      <stop offset=".3" stop-color="#4e464a"/>
-      <stop offset=".7" stop-color="#3a3336"/>
-      <stop offset="1" stop-color="#1d191b"/>
-    </linearGradient>
-  </defs>
-</svg>
-
-<div class="app">
+<div class="app" id="app">
   <header>
     <div class="brand">
       <svg width="15" height="19" viewBox="0 0 22 26" fill="none" aria-hidden="true" focusable="false">
@@ -370,52 +288,56 @@ body[data-sheet="on"]{overflow:hidden}
     </button>
   </header>
 
-  <main>
-    <div class="ambient" aria-hidden="true"></div>
-    <div class="candle" aria-hidden="true">
-      <div class="halo"><i></i></div>
-      <div id="stageArt" style="display:contents"></div>
-    </div>
-    <div class="caption" aria-live="polite">
+  <div class="list">
+    <div class="intro">
       <p class="kicker">오늘의 촛불</p>
-      <h1 id="title">고요한 새벽</h1>
-      <p id="note">오늘의 밤을 조용히 밝혀요</p>
-      <div class="rule" aria-hidden="true"></div>
+      <h1>어떤 불빛으로<br>밤을 밝힐까요</h1>
+      <p class="lead">촛불을 고르면 화면 가득 불이 켜져요.</p>
     </div>
-  </main>
 
-  <section class="deck" aria-label="촛불과 밝기 설정">
-    <div class="deck-head"><h2>촛불 고르기</h2><span>여섯 가지</span></div>
-    <div class="presets" id="presets" role="group" aria-label="촛불 종류"></div>
+    <section class="gallery" id="gallery" aria-label="촛불 고르기"></section>
+  </div>
 
-    <label class="bright" for="brightness">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2m16.2-7.2-1.4 1.4M6.7 17.3l-1.4 1.4m14.2 0-1.4-1.4M6.7 6.7 5.3 5.3" stroke-linecap="round"/></svg>
-      <input type="range" id="brightness" min="40" max="100" step="5" value="80" aria-label="불빛 밝기">
-      <output id="brightOut" for="brightness">80%</output>
-    </label>
+    <section class="panel" aria-label="불빛 설정">
+      <div class="panel-head"><h2>불빛</h2><span>밝기와 잠드는 시간</span></div>
+      <label class="bright" for="brightness">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2m16.2-7.2-1.4 1.4M6.7 17.3l-1.4 1.4m14.2 0-1.4-1.4M6.7 6.7 5.3 5.3" stroke-linecap="round"/></svg>
+        <input type="range" id="brightness" min="40" max="100" step="5" value="80" aria-label="불빛 밝기">
+        <output id="brightOut" for="brightness">80%</output>
+      </label>
 
-    <div class="actions">
-      <button type="button" class="pause" id="pauseBtn" aria-pressed="false">
-        <svg class="ic ic-pause" width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><rect x="1" y="1" width="2.6" height="10" rx="1" fill="currentColor"/><rect x="6.4" y="1" width="2.6" height="10" rx="1" fill="currentColor"/></svg>
-        <svg class="ic ic-play" width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M1.6 1.4a1 1 0 0 1 1.5-.86l6 4.6a1 1 0 0 1 0 1.72l-6 4.6a1 1 0 0 1-1.5-.86Z" fill="currentColor"/></svg>
-        <span id="pauseText">불꽃 멈춤</span>
-      </button>
-      <div class="timer" id="timer" role="group" aria-label="자동 절전 시간">
-        <button type="button" data-min="0" aria-pressed="true">없음</button>
-        <button type="button" data-min="15" aria-pressed="false">15분</button>
-        <button type="button" data-min="30" aria-pressed="false">30분</button>
-        <button type="button" data-min="60" aria-pressed="false">60분</button>
+      <div class="actions">
+        <button type="button" class="pause" id="pauseBtn" aria-pressed="false">
+          <svg class="ic ic-pause" width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><rect x="1" y="1" width="2.6" height="10" rx="1" fill="currentColor"/><rect x="6.4" y="1" width="2.6" height="10" rx="1" fill="currentColor"/></svg>
+          <svg class="ic ic-play" width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M1.6 1.4a1 1 0 0 1 1.5-.86l6 4.6a1 1 0 0 1 0 1.72l-6 4.6a1 1 0 0 1-1.5-.86Z" fill="currentColor"/></svg>
+          <span id="pauseText">불꽃 멈춤</span>
+        </button>
+        <div class="timer" id="timer" role="group" aria-label="자동 절전 시간">
+          <button type="button" data-min="0" aria-pressed="true">없음</button>
+          <button type="button" data-min="15" aria-pressed="false">15분</button>
+          <button type="button" data-min="30" aria-pressed="false">30분</button>
+          <button type="button" data-min="60" aria-pressed="false">60분</button>
+        </div>
       </div>
-    </div>
 
-    <div class="status">
-      <div class="status-text" id="statusText"></div>
-      <button type="button" class="install" id="installBtn" hidden>
-        <svg width="10" height="11" viewBox="0 0 10 11" fill="none" aria-hidden="true"><path d="M5 1v6.2M2.4 4.8 5 7.4l2.6-2.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 9.4h8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-        홈 화면에 추가
-      </button>
-    </div>
-  </section>
+      <div class="status">
+        <div class="status-text" id="statusText"></div>
+        <button type="button" class="install" id="installBtn" hidden>
+          <svg width="10" height="11" viewBox="0 0 10 11" fill="none" aria-hidden="true"><path d="M5 1v6.2M2.4 4.8 5 7.4l2.6-2.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 9.4h8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          홈 화면에 추가
+        </button>
+      </div>
+    </section>
+</div>
+
+<div class="viewer" id="viewer" aria-hidden="true" tabindex="-1">
+  <img id="viewerImg" alt="" decoding="async">
+  <div class="glow" id="glow" aria-hidden="true"></div>
+  <div class="dim" id="dim" aria-hidden="true"></div>
+  <button type="button" id="backBtn">
+    <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M4.6 1.2 1 5l3.6 3.8M1 5h10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    목록으로
+  </button>
 </div>
 
 <div class="sheet" id="sheet" aria-hidden="true">
@@ -457,96 +379,30 @@ var store={
 };
 var reduced=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
 
-/* ── candle artwork ─────────────────────────────────── */
-function flame(x,y,s){
-  return '<g transform="translate('+x+' '+y+') scale('+s+')">'
-    +'<ellipse cx="0" cy="-34" rx="74" ry="86" fill="url(#gGlow)"/>'
-    +'<g class="flicker">'
-    +'<path d="M0 -2C-18-11-23-27-13-43C-6-54-2-70 1-88C6-66 22-55 17-31C14-14 9-6 0-2Z" fill="url(#gFlame)"/>'
-    +'<g transform="translate(0 -4) scale(.62)"><path d="M0 -2C-18-11-23-27-13-43C-6-54-2-70 1-88C6-66 22-55 17-31C14-14 9-6 0-2Z" fill="url(#gCore)"/></g>'
-    +'<ellipse cx="0" cy="-4" rx="4.4" ry="3.8" fill="#7fa8ff" opacity=".2"/>'
-    +'</g>'
-    +'<path d="M0 0Q1 8 0 14" stroke="#2b1a12" stroke-width="2.4" stroke-linecap="round"/>'
-    +'</g>';
-}
-var ART={
-  ivory:function(){return '<ellipse cx="200" cy="450" rx="140" ry="20" fill="url(#gFloor)"/>'
-    +'<path d="M120 434h160l-6 10q-4 9-74 9t-74-9z" fill="url(#gBrass)"/>'
-    +'<ellipse cx="200" cy="434" rx="82" ry="11" fill="#c9a777" opacity=".45"/>'
-    +'<rect x="152" y="196" width="96" height="242" rx="4" fill="url(#gIvory)"/>'
-    +'<ellipse cx="200" cy="196" rx="48" ry="10" fill="#fdf1da"/>'
-    +'<path d="M152 200c0 13 5 20 8 7l1-11z" fill="#e7d5b6"/>'
-    +'<path d="M248 198c1 17-4 25-8 10l-1-12z" fill="#e2cfae"/>'
-    +'<path d="M176 210v196" stroke="#fffdf0" stroke-width="2" opacity=".15"/>'
-    +flame(200,196,.95);},
-  honey:function(){return '<ellipse cx="200" cy="450" rx="132" ry="19" fill="url(#gFloor)"/>'
-    +'<path d="M124 430h152l8 12q-84 15-168 0z" fill="url(#gWood)"/>'
-    +'<ellipse cx="200" cy="431" rx="76" ry="10" fill="#6d4f2e" opacity=".85"/>'
-    +'<rect x="158" y="200" width="84" height="232" rx="6" fill="url(#gHoney)"/>'
-    +'<path d="M162 232h76M162 266h76M162 300h76M162 334h76M162 368h76M162 402h76" stroke="#7a4a14" stroke-width="1.2" opacity=".13"/>'
-    +'<ellipse cx="200" cy="200" rx="42" ry="10" fill="#f6cf87"/>'
-    +'<path d="M158 204c-1 15 4 23 8 8l0-10z" fill="#db9841" opacity=".85"/>'
-    +'<path d="M242 202c2 19-3 27-7 10l-1-12z" fill="#cf8b38" opacity=".8"/>'
-    +'<path d="M176 214v188" stroke="#fff6dd" stroke-width="2" opacity=".14"/>'
-    +flame(200,200,.95);},
-  ruby:function(){return '<ellipse cx="200" cy="450" rx="132" ry="19" fill="url(#gFloor)"/>'
-    +'<ellipse cx="200" cy="444" rx="104" ry="15" fill="url(#gStone)"/>'
-    +'<ellipse cx="200" cy="436" rx="86" ry="11" fill="#4d4547" opacity=".9"/>'
-    +'<rect x="156" y="192" width="88" height="246" rx="5" fill="url(#gRuby)"/>'
-    +'<ellipse cx="200" cy="192" rx="44" ry="10" fill="#d05a67"/>'
-    +'<path d="M156 196c-1 16 4 24 8 8l0-9z" fill="#a53146"/>'
-    +'<path d="M244 194c2 20-3 28-7 10l-1-11z" fill="#9c2c41"/>'
-    +'<path d="M172 208v204" stroke="#ff9a9a" stroke-width="3" opacity=".09"/>'
-    +flame(200,192,.93);},
-  tea:function(){return '<ellipse cx="200" cy="450" rx="118" ry="18" fill="url(#gFloor)"/>'
-    +'<path d="M128 352l6 72q1 15 66 15t66-15l6-72z" fill="url(#gTin)"/>'
-    +'<ellipse cx="200" cy="352" rx="72" ry="17" fill="#dfe0db"/>'
-    +'<ellipse cx="200" cy="352" rx="66" ry="13" fill="#f5e7cd"/>'
-    +'<path d="M132 366q68 20 136 0" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="2"/>'
-    +'<path d="M134 349q66-13 132 0" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.5"/>'
-    +flame(200,352,.78);},
-  glass:function(){return '<ellipse cx="200" cy="450" rx="128" ry="19" fill="url(#gFloor)"/>'
-    +'<path d="M136 286l9 132q1 17 55 17t55-17l9-132z" fill="url(#gWax)"/>'
-    +'<ellipse cx="200" cy="286" rx="64" ry="16" fill="#e9dcc6"/>'
-    +'<ellipse cx="200" cy="286" rx="57" ry="11" fill="#f7ecd8"/>'
-    +'<path d="M136 286l9 132q1 17 55 17t55-17l9-132z" fill="url(#gGlass)" stroke="#a6c6d4" stroke-opacity=".4" stroke-width="1.4"/>'
-    +'<path d="M152 302l6 100" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".18"/>'
-    +'<path d="M251 316l-5 76" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".09"/>'
-    +flame(200,286,.82);},
-  taper:function(){return '<ellipse cx="200" cy="450" rx="126" ry="19" fill="url(#gFloor)"/>'
-    +'<ellipse cx="200" cy="449" rx="62" ry="10" fill="url(#gBrass)"/>'
-    +'<path d="M194 404h12v40h-12z" fill="url(#gBrass)"/>'
-    +'<path d="M180 396h40l-5 12h-30z" fill="url(#gBrass)"/>'
-    +'<ellipse cx="200" cy="396" rx="22" ry="6" fill="#d8a568"/>'
-    +'<rect x="186" y="196" width="28" height="200" rx="2" fill="url(#gIvory)"/>'
-    +'<ellipse cx="200" cy="196" rx="14" ry="4" fill="#fff4de"/>'
-    +'<path d="M194 200c0 30-2 46-4 66 4-14 5-40 6-66z" fill="#f0e0c2" opacity=".75"/>'
-    +'<path d="M197 236c0 26-1 44-2 60 3-12 3-38 4-60z" fill="#e2cfae" opacity=".6"/>'
-    +flame(200,196,.8);}
-};
-
-var presets=[
-  {id:'ivory', name:'하얀 초', title:'고요한 새벽', note:'오늘의 밤을 조용히 밝혀요', light:'#f3c07c', rgb:'243,192,124'},
-  {id:'honey', name:'밀랍 초', title:'꿀빛 오후', note:'따뜻한 빛이 천천히 스며들어요', light:'#f5ad50', rgb:'245,173,80'},
-  {id:'ruby',  name:'붉은 초', title:'붉은 온기', note:'작은 불빛에도 마음은 선명해요', light:'#fa9b6b', rgb:'250,155,107'},
-  {id:'tea',   name:'티라이트', title:'작은 쉼표', note:'잠시 모든 소음을 내려놓아요', light:'#e6ad76', rgb:'230,173,118'},
-  {id:'glass', name:'유리잔 초', title:'투명한 밤', note:'잔잔하게 오래 머무는 빛', light:'#fbc797', rgb:'251,199,151'},
-  {id:'taper', name:'긴 촛대', title:'느린 시간', note:'흘러가는 시간을 천천히 바라봐요', light:'#eaca8e', rgb:'234,202,142'}
+/* ── the five candles ───────────────────────────────── */
+/* fx/fy = flame position inside the photo (%), for the light halo.
+   pos   = object-position so the flame stays in frame when cropped. */
+var CANDLES=[
+  {id:'white', name:'흰 초',     mood:'고요한 새벽', src:'./candles/white.jpg', fx:50.0, fy:32.2, pos:'50% 46%', light:'#f3c07c', rgb:'243,192,124',
+   alt:'어두운 방 안 탁자 위에서 하얀 초에 불이 켜져 있다'},
+  {id:'honey', name:'밀랍 초',   mood:'꿀빛 오후',   src:'./candles/honey.jpg', fx:33.4, fy:23.5, pos:'50% 30%', light:'#f5ad50', rgb:'245,173,80',
+   alt:'새까만 배경 앞에서 꿀빛 밀랍 초가 긴 불꽃을 세우고 있다'},
+  {id:'ember', name:'붉은 초',   mood:'붉은 온기',   src:'./candles/ember.jpg', fx:48.3, fy:47.9, pos:'50% 46%', light:'#fa9b6b', rgb:'250,155,107',
+   alt:'붉은 초의 촛농 움푹한 곳에서 불꽃이 타오른다'},
+  {id:'glass', name:'유리잔 초', mood:'투명한 밤',   src:'./candles/glass.jpg', fx:49.8, fy:43.6, pos:'50% 46%', light:'#fbc797', rgb:'251,199,151',
+   alt:'유리잔 티라이트 안에서 불빛이 잔을 비추며 빛난다'},
+  {id:'flame', name:'가는 촛불', mood:'느린 시간',   src:'./candles/flame.jpg', fx:45.8, fy:49.3, pos:'50% 50%', wide:true, light:'#f2c17c', rgb:'242,193,124',
+   alt:'어둠 속에서 가는 촛불의 불꽃이 한쪽으로 기울어 있다'}
 ];
-var byId={}; presets.forEach(function(p){byId[p.id]=p;});
+var byId={}; CANDLES.forEach(function(c){byId[c.id]=c;});
 
-function mainSvg(id){
-  return '<svg viewBox="20 62 360 416" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'+ART[id]()+'</svg>';
-}
-function miniSvg(id){
-  return '<svg viewBox="86 96 228 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'+ART[id]()+'</svg>';
-}
-
-/* ── elements & state ───────────────────────────────── */
-var stageArt=document.getElementById('stageArt');
-var presetsEl=document.getElementById('presets');
-var titleEl=document.getElementById('title');
-var noteEl=document.getElementById('note');
+/* ── elements ───────────────────────────────────────── */
+var gallery=document.getElementById('gallery');
+var viewer=document.getElementById('viewer');
+var viewerImg=document.getElementById('viewerImg');
+var glowEl=document.getElementById('glow');
+var dimEl=document.getElementById('dim');
+var backBtn=document.getElementById('backBtn');
 var range=document.getElementById('brightness');
 var brightOut=document.getElementById('brightOut');
 var powerBtn=document.getElementById('powerBtn');
@@ -566,54 +422,135 @@ var sleepVeil=document.getElementById('sleepVeil');
 var wakeBtn=document.getElementById('wakeBtn');
 var toastEl=document.getElementById('toast');
 
-var state={id:'ivory',bright:80,low:true,paused:false,sleeping:false,deadline:0,warned:false};
-var timerId=0,toastId=0,battery=null,deferredPrompt=null;
+var state={id:'white',bright:80,low:true,paused:false,sleeping:false,deadline:0,warned:false,view:'list'};
+var timerId=0,toastId=0,backId=0,battery=null,deferredPrompt=null,pushed=false;
+var HINT_KEY='tc:backhint';
 
-/* ── build preset chips ─────────────────────────────── */
-presets.forEach(function(p){
+/* ── build the gallery ──────────────────────────────── */
+CANDLES.forEach(function(c){
   var b=document.createElement('button');
-  b.type='button'; b.className='preset'; b.dataset.id=p.id;
-  b.setAttribute('aria-pressed','false');
-  b.setAttribute('aria-label',p.name+' — '+p.title);
-  b.title=p.name;
-  b.innerHTML='<span class="art">'+miniSvg(p.id)+'</span><span class="nm">'+p.name+'</span>';
-  b.addEventListener('click',function(){select(p.id);});
-  presetsEl.appendChild(b);
+  b.type='button';
+  b.className='card'+(c.wide?' wide':'');
+  b.dataset.id=c.id;
+  b.style.setProperty('--pos',c.pos);
+  b.setAttribute('aria-label',c.name+' — '+c.mood+'. 화면 가득 불을 켜기');
+  var img=document.createElement('img');
+  img.src=c.src; img.alt=c.alt; img.decoding='async';
+  img.width=1080; img.height=1440;
+  var shade=document.createElement('span'); shade.className='shade';
+  var meta=document.createElement('span'); meta.className='meta';
+  var nm=document.createElement('b'); nm.textContent=c.name;
+  var md=document.createElement('i'); md.textContent=c.mood;
+  meta.appendChild(nm); meta.appendChild(md);
+  var dot=document.createElement('span'); dot.className='dot'; dot.setAttribute('aria-hidden','true');
+  b.appendChild(img); b.appendChild(shade); b.appendChild(meta); b.appendChild(dot);
+  b.addEventListener('click',function(){ openCandle(c.id,false); });
+  gallery.appendChild(b);
 });
 
-/* ── behaviours ─────────────────────────────────────── */
-function select(id){
-  var p=byId[id]; if(!p) return;
+/* ── view switching (list ⇄ fullscreen) ─────────────── */
+function hashCandle(){
+  var m=/^#cand=([a-z]+)$/.exec(location.hash);
+  return m&&byId[m[1]]?m[1]:'';
+}
+function markLast(id){
+  var cards=gallery.children;
+  for(var i=0;i<cards.length;i++){
+    cards[i].dataset.last=String(cards[i].dataset.id===id);
+  }
+}
+function openCandle(id,fromHistory){
+  var c=byId[id]; if(!c) return;
+  hideBack();
   state.id=id;
-  stageArt.innerHTML=mainSvg(id);
-  titleEl.textContent=p.title;
-  noteEl.textContent=p.note;
-  root.style.setProperty('--light',p.light);
-  root.style.setProperty('--light-rgb',p.rgb);
-  var btns=presetsEl.children;
-  for(var i=0;i<btns.length;i++) btns[i].setAttribute('aria-pressed',String(btns[i].dataset.id===id));
+  state.view='candle';
+  viewerImg.src=c.src;
+  viewerImg.alt=c.alt;
+  viewerImg.style.setProperty('--pos',c.pos);
+  glowEl.style.setProperty('--fx',c.fx+'%');
+  glowEl.style.setProperty('--fy',c.fy+'%');
+  root.style.setProperty('--light',c.light);
+  root.style.setProperty('--light-rgb',c.rgb);
+  markLast(id);
   store.set('tc:preset',id);
+  body.dataset.view='candle';
+  viewer.setAttribute('aria-hidden','false');
+  applyDim();
   applyMotion();
+  if(!fromHistory){
+    try{ history.pushState({candle:id},'','#cand='+id); pushed=true; }catch(e){}
+  }
+  try{ viewer.focus({preventScroll:true}); }catch(e){}
+  if(store.get(HINT_KEY,'')!=='1'){
+    store.set(HINT_KEY,'1');
+    showBack(3000);
+  }
+}
+function backToList(fromHistory){
+  hideBack();
+  state.view='list';
+  body.dataset.view='list';
+  viewer.setAttribute('aria-hidden','true');
+  applyMotion();
+  try{ installBtn.focus({preventScroll:true}); }catch(e){}
+}
+function leaveCandle(){
+  if(pushed){ pushed=false; history.back(); return; }
+  try{ history.replaceState({list:1},'',location.pathname+location.search); }catch(e){}
+  backToList(true);
 }
 
+function showBack(ms){
+  clearTimeout(backId);
+  backBtn.classList.add('on');
+  backId=setTimeout(hideBack,ms||2600);
+}
+function hideBack(){
+  clearTimeout(backId); backId=0;
+  backBtn.classList.remove('on');
+}
+
+viewer.addEventListener('click',function(e){
+  if(e.target.closest('#backBtn')) return;
+  showBack(2600);
+});
+backBtn.addEventListener('click',function(e){
+  e.stopPropagation();
+  leaveCandle();
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    if(sheet.classList.contains('on')){ closeSheet(); return; }
+    if(state.view==='candle'){ leaveCandle(); }
+  }
+});
+window.addEventListener('popstate',function(){
+  pushed=false;
+  var id=hashCandle();
+  if(id) openCandle(id,true); else backToList(true);
+});
+
+/* ── brightness ─────────────────────────────────────── */
 function setBright(v,persist){
   state.bright=v;
   var t=(v-40)/60;
-  root.style.setProperty('--flame-op',(0.5+0.5*t).toFixed(3));
-  root.style.setProperty('--halo-op',(0.3+0.66*t).toFixed(3));
-  root.style.setProperty('--ambient-op',(0.16+0.5*t).toFixed(3));
   range.value=String(v);
   range.style.setProperty('--fill',(t*100).toFixed(1)+'%');
   brightOut.textContent=v+'%';
+  applyDim();
   if(persist!==false) store.set('tc:brightness',String(v));
 }
+function applyDim(){
+  var t=(state.bright-40)/60;
+  dimEl.style.setProperty('--dim',(0.78*(1-t)*(1-t)).toFixed(3));
+}
 
+/* ── low power / motion ─────────────────────────────── */
 function applyMotion(){
   var on=!state.low&&!state.paused&&!state.sleeping&&!document.hidden&&!(reduced&&reduced.matches);
   body.dataset.motion=on?'on':'off';
   body.dataset.paused=state.paused?'true':'false';
 }
-
 function setPower(on,quiet){
   state.low=!!on;
   body.dataset.lowPower=on?'on':'off';
@@ -624,7 +561,6 @@ function setPower(on,quiet){
   if(!quiet) applyMotion();
   updateStatus();
 }
-
 function setPaused(v){
   state.paused=v;
   pauseBtn.setAttribute('aria-pressed',v?'true':'false');
@@ -632,16 +568,15 @@ function setPaused(v){
   applyMotion();
 }
 
+/* ── auto-sleep timer ───────────────────────────────── */
 function fmtTime(ms){
   var d=new Date(ms),h=d.getHours(),m=d.getMinutes();
   return (h<12?'오전 ':'오후 ')+(h%12||12)+':'+(m<10?'0':'')+m;
 }
-
 function markTimer(min){
   var btns=timerEl.children;
   for(var i=0;i<btns.length;i++) btns[i].setAttribute('aria-pressed',String(Number(btns[i].dataset.min)===min));
 }
-
 function setTimer(min){
   state.timerMin=min;
   clearTimeout(timerId); timerId=0;
@@ -656,14 +591,12 @@ function setTimer(min){
   markTimer(min);
   updateStatus();
 }
-
 function checkDeadline(){
   var left=state.deadline-Date.now();
   if(left<=0){ goSleep(); return; }
   clearTimeout(timerId);
   timerId=setTimeout(checkDeadline,left);
 }
-
 function goSleep(){
   clearTimeout(timerId); timerId=0;
   state.sleeping=true;
@@ -679,7 +612,6 @@ function goSleep(){
   updateStatus();
   try{ wakeBtn.focus({preventScroll:true}); }catch(e){ wakeBtn.focus(); }
 }
-
 function wake(){
   state.sleeping=false;
   state.paused=false;
@@ -696,14 +628,12 @@ function updateStatus(){
   else if(battery&&typeof battery.level==='number') parts.push('배터리 '+Math.round(battery.level*100)+'%'+(battery.charging?' 충전 중':''));
   statusEl.innerHTML=parts.map(function(t){return '<span>'+t+'</span>';}).join('<i aria-hidden="true"></i>');
 }
-
 function toast(msg){
   toastEl.textContent=msg;
   toastEl.classList.add('on');
   clearTimeout(toastId);
   toastId=setTimeout(function(){toastEl.classList.remove('on');},4600);
 }
-
 function onBatteryChange(){
   updateStatus();
   var b=battery;
@@ -755,7 +685,6 @@ function renderSteps(){
     sheetSteps.appendChild(li);
   });
 }
-
 function openSheet(){
   if(!sheetSteps.childElementCount) renderSteps();
   sheetSub.textContent=platform.name+'에서 추가하는 방법이에요. 한 번 설치하면 오프라인에서도 열립니다.';
@@ -767,7 +696,6 @@ function openSheet(){
   requestAnimationFrame(function(){ sheet.classList.add('on'); });
   try{ sheetClose.focus({preventScroll:true}); }catch(e){ sheetClose.focus(); }
 }
-
 function closeSheet(){
   body.dataset.sheet='off';
   sheet.classList.remove('on');
@@ -775,7 +703,6 @@ function closeSheet(){
   setTimeout(function(){ if(!sheet.classList.contains('on')) sheet.hidden=true; },240);
   try{ installBtn.focus({preventScroll:true}); }catch(e){ installBtn.focus(); }
 }
-
 function runPrompt(){
   var p=deferredPrompt;
   if(!p){ openSheet(); return; }
@@ -787,7 +714,6 @@ function runPrompt(){
     if(choice&&choice.outcome==='accepted'){ installBtn.hidden=true; toast('홈 화면에 추가했어요'); }
     else openSheet();
   },function(){ settled=true; openSheet(); });
-  /* if the browser never answers the prompt, show the written steps anyway */
   setTimeout(function(){ if(!settled) openSheet(); },3000);
 }
 
@@ -797,19 +723,13 @@ sheet.addEventListener('click',function(e){
   var c=e.target.closest('[data-close]');
   if(c) closeSheet();
 });
-document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'&&sheet.classList.contains('on')) closeSheet();
-});
 range.addEventListener('input',function(){ setBright(Number(range.value)); });
-
 powerBtn.addEventListener('click',function(){
   if(state.sleeping) wake();
   setPower(!state.low);
-  toast(state.low?'저전력 모드 — 움직임을 모두 멈췄어요':'전체 모드 — 불꽃이 천천히 흔들려요');
+  toast(state.low?'저전력 모드 — 움직임을 모두 멈췄어요':'전체 모드 — 불빛이 천천히 숨 쉬어요');
 });
-
 pauseBtn.addEventListener('click',function(){ setPaused(!state.paused); });
-
 timerEl.addEventListener('click',function(e){
   var t=e.target.closest('button[data-min]');
   if(!t) return;
@@ -818,7 +738,6 @@ timerEl.addEventListener('click',function(e){
   setTimer(state.timerMin===m?0:m);
   if(state.timerMin>0) toast(fmtTime(state.deadline)+'에 촛불이 스스로 잠들어요');
 });
-
 sleepVeil.addEventListener('click',function(){ wake(); });
 sleepVeil.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); wake(); } });
 
@@ -835,12 +754,10 @@ if(window.matchMedia){
   if(md.addEventListener) md.addEventListener('change',syncInstall);
   else if(md.addListener) md.addListener(syncInstall);
 }
-
 if(reduced){
   if(reduced.addEventListener) reduced.addEventListener('change',applyMotion);
   else if(reduced.addListener) reduced.addListener(applyMotion);
 }
-
 if('getBattery' in navigator){
   navigator.getBattery().then(function(b){
     battery=b;
@@ -852,9 +769,12 @@ if('getBattery' in navigator){
 }
 
 /* ── restore saved state ────────────────────────────── */
-var savedId=store.get('tc:preset','ivory');
-if(!byId[savedId]) savedId='ivory';
-select(savedId);
+var savedId=store.get('tc:preset','white');
+if(!byId[savedId]) savedId='white';
+state.id=savedId;
+markLast(savedId);
+root.style.setProperty('--light',byId[savedId].light);
+root.style.setProperty('--light-rgb',byId[savedId].rgb);
 
 var savedBright=parseInt(store.get('tc:brightness','80'),10);
 if(!(savedBright>=40&&savedBright<=100)) savedBright=80;
@@ -878,6 +798,15 @@ if(savedDeadline>Date.now()){
 applyMotion();
 updateStatus();
 syncInstall();
+
+/* deep link / reload while a candle is lit */
+var bootId=hashCandle();
+if(bootId){
+  try{ history.replaceState({candle:bootId},'','#cand='+bootId); }catch(e){}
+  openCandle(bootId,true);
+}else{
+  try{ history.replaceState({list:1},'',location.pathname+location.search); }catch(e){}
+}
 
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
   window.addEventListener('load',function(){

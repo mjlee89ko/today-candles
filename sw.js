@@ -1,5 +1,5 @@
 /* Today's Candles — offline shell. No external requests, ever. */
-var CACHE = 'todays-candles-v1';
+var CACHE = 'todays-candles-v2';
 var ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,12 @@ var ASSETS = [
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
-  './icon-180.png'
+  './icon-180.png',
+  './candles/white.jpg',
+  './candles/honey.jpg',
+  './candles/ember.jpg',
+  './candles/glass.jpg',
+  './candles/flame.jpg'
 ];
 
 self.addEventListener('install', function (event) {
