@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 
 .app{
-  max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;
+  max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;overflow-x:clip;
   display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"head" "stage" "deck";
   padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 14px);
 }
@@ -79,8 +79,8 @@ main{grid-area:stage;position:relative;display:flex;flex-direction:column;align-
   background:radial-gradient(circle,rgba(var(--light-rgb),.16) 0%,rgba(var(--light-rgb),.055) 36%,rgba(var(--light-rgb),0) 66%);
   opacity:var(--ambient-op);pointer-events:none;z-index:-1;transition:opacity .3s
 }
-.candle{position:relative;flex:0 1 auto;height:clamp(168px,30dvh,300px);width:100%;max-width:310px;display:grid;place-items:center}
-.candle svg{display:block;height:100%;width:100%;overflow:visible}
+.candle{position:relative;flex:0 1 auto;height:clamp(200px,36dvh,330px);width:100%;max-width:340px;display:grid;place-items:center}
+.candle svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .halo{
   position:absolute;left:50%;top:37%;width:64%;aspect-ratio:1;transform:translate(-50%,-50%);
   border-radius:50%;pointer-events:none;opacity:var(--halo-op);transition:opacity .3s
@@ -226,7 +226,7 @@ body[data-sheet="on"]{overflow:hidden}
 
 @media(max-height:700px){
   .app{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
-  .candle{height:clamp(150px,25dvh,220px)}
+  .candle{height:clamp(160px,28dvh,260px)}
   .caption h1{font-size:21px}
   .preset{min-height:70px;padding-top:4px;padding-bottom:4px}
   .preset .art{height:38px}
